@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/favicon.svg">
+  <title>Kimyo Lug‘ati — Kimyo.uz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><div class="logo-icon">⚗</div><span>kimyo.uz</span></a>
+      <nav class="nav-desktop">
+        <a href="index.html" data-i18n="nav.home">Bosh sahifa</a>
+        <a href="courses.html" data-i18n="nav.courses">Kurslar</a>
+        <a href="periodic-table.html" data-i18n="nav.elements">Elementlar</a>
+        <a href="laboratory.html" data-i18n="nav.laboratory">Laboratoriya</a>
+        <a href="quiz.html" data-i18n="nav.quiz">Testlar</a>
+        <a href="ai-tutor.html" data-i18n="nav.aiTutor">AI Yordamchi</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="uz">UZ</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="theme-toggle"><i data-lucide="moon"></i></button>
+        <div class="auth-buttons">
+          <a href="login.html" class="btn btn-ghost btn-sm" data-i18n="nav.login">Kirish</a>
+          <a href="register.html" class="btn btn-primary btn-sm" data-i18n="nav.register">Ro‘yxatdan o‘tish</a>
+        </div>
+        <button class="burger-menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-overlay"></div>
+  <nav class="mobile-nav">
+    <a href="index.html" data-i18n="nav.home">Bosh sahifa</a>
+    <a href="courses.html" data-i18n="nav.courses">Kurslar</a>
+    <a href="periodic-table.html" data-i18n="nav.elements">Elementlar</a>
+    <a href="laboratory.html" data-i18n="nav.laboratory">Laboratoriya</a>
+    <a href="calculator.html" data-i18n="nav.calculator">Kalkulyator</a>
+    <a href="quiz.html" data-i18n="nav.quiz">Testlar</a>
+    <a href="ai-tutor.html" data-i18n="nav.aiTutor">AI Yordamchi</a>
+    <div class="lang-switcher mt-3">
+      <button class="lang-btn active" data-lang="uz">UZ</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </nav>
+
+  <main style="padding:80px 0;min-height:60vh">
+    <div class="container text-center">
+      <h1 style="margin-bottom:16px">Kimyo Lug‘ati</h1>
+      <p class="text-muted" style="margin-bottom:32px">Bu sahifa ishlab chiqilmoqda. Tez orada to'liq funksionallik qo'shiladi.</p>
+      <div class="features-grid" style="max-width:800px;margin:0 auto">
+        <div class="card feature-card">
+          <div class="feature-icon">🚧</div>
+          <h3>Tez orada</h3>
+          <p>Bu bo'lim ustida ishlanmoqda. Asosiy funksiyalar (Mendeleyev jadvali, Kalkulyator, Bosh sahifa) allaqachon ishlaydi.</p>
+        </div>
+      </div>
+      <div style="margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="index.html" class="btn btn-primary">Bosh sahifa</a>
+        <a href="periodic-table.html" class="btn btn-secondary">Mendeleyev jadvali</a>
+        <a href="calculator.html" class="btn btn-secondary">Kalkulyator</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;padding-top:0">
+        <span>© 2025 kimyo.uz</span>
+        <span data-i18n="slogan">Kimyoni tushunish endi oson!</span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/translations.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interaktiv Mendeleyev davriy jadvali — 118 ta kimyoviy element haqida to'liq ma'lumot.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/favicon.svg">
+  <title>Mendeleyev Jadvali — Kimyo.uz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .pt-page { padding: 40px 0 80px; }
+    .pt-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent);
+      color: #0B1220;
+      border-color: var(--accent);
+    }
+    .pt-search {
+      position: relative;
+    }
+    .pt-search input {
+      padding: 10px 16px 10px 40px;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      background: var(--card-bg);
+      color: var(--text);
+      width: 240px;
+    }
+    .pt-search i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      width: 16px;
+    }
+    .pt-full-table { overflow-x: auto; }
+    .pt-main-grid {
+      display: grid;
+      grid-template-columns: repeat(18, minmax(48px, 1fr));
+      grid-template-rows: repeat(7, minmax(48px, 1fr));
+      gap: 3px;
+      min-width: 900px;
+    }
+    .pt-cell {
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .pt-cell:hover {
+      transform: scale(1.12);
+      z-index: 5;
+      box-shadow: 0 0 16px rgba(34,211,238,0.4);
+      border-color: var(--accent);
+    }
+    .pt-cell .num { font-size: 0.6rem; color: inherit; opacity: 0.7; }
+    .pt-cell .sym { font-size: 0.95rem; }
+    .pt-series {
+      display: flex;
+      gap: 3px;
+      margin-top: 12px;
+      align-items: center;
+      min-width: 900px;
+    }
+    .series-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      width: 40px;
+      flex-shrink: 0;
+    }
+    .pt-series .pt-cell {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+    .elements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+      gap: 8px;
+    }
+    .element-detail { }
+    .element-header {
+      text-align: center;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 20px;
+    }
+    .el-number { font-size: 0.9rem; opacity: 0.7; }
+    .el-symbol { font-size: 3.5rem; font-weight: 800; line-height: 1.1; }
+    .el-name { font-size: 1.3rem; font-weight: 600; margin-top: 4px; }
+    .el-mass { font-size: 0.95rem; opacity: 0.8; margin-top: 4px; }
+    .element-info { margin-bottom: 20px; }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .info-row span { color: var(--text-muted); }
+    .element-fact {
+      background: var(--bg);
+      padding: 16px;
+      border-radius: var(--radius);
+    }
+    .element-fact h4 { margin-bottom: 8px; font-size: 0.95rem; }
+    .element-fact p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+      justify-content: center;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .legend-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+    }
+    @media (max-width: 768px) {
+      .pt-controls { flex-direction: column; align-items: stretch; }
+      .pt-search input { width: 100%; }
+      .pt-main-grid { min-width: 700px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚗</div>
+        <span>kimyo.uz</span>
+      </a>
+      <nav class="nav-desktop">
+        <a href="index.html" data-i18n="nav.home">Bosh sahifa</a>
+        <a href="courses.html" data-i18n="nav.courses">Kurslar</a>
+        <a href="periodic-table.html" class="active" data-i18n="nav.elements">Elementlar</a>
+        <a href="laboratory.html" data-i18n="nav.laboratory">Laboratoriya</a>
+        <a href="quiz.html" data-i18n="nav.quiz">Testlar</a>
+        <a href="ai-tutor.html" data-i18n="nav.aiTutor">AI Yordamchi</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="uz">UZ</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="theme-toggle"><i data-lucide="moon"></i></button>
+        <div class="auth-buttons">
+          <a href="login.html" class="btn btn-ghost btn-sm" data-i18n="nav.login">Kirish</a>
+          <a href="register.html" class="btn btn-primary btn-sm" data-i18n="nav.register">Ro‘yxatdan o‘tish</a>
+        </div>
+        <button class="burger-menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-overlay"></div>
+  <nav class="mobile-nav">
+    <a href="index.html" data-i18n="nav.home">Bosh sahifa</a>
+    <a href="courses.html" data-i18n="nav.courses">Kurslar</a>
+    <a href="periodic-table.html" data-i18n="nav.elements">Elementlar</a>
+    <a href="laboratory.html" data-i18n="nav.laboratory">Laboratoriya</a>
+    <a href="quiz.html" data-i18n="nav.quiz">Testlar</a>
+    <a href="calculator.html" data-i18n="nav.calculator">Kalkulyator</a>
+    <a href="ai-tutor.html" data-i18n="nav.aiTutor">AI Yordamchi</a>
+    <div class="lang-switcher mt-3">
+      <button class="lang-btn active" data-lang="uz">UZ</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </nav>
+
+  <main class="pt-page">
+    <div class="container">
+      <div class="page-header">
+        <h1 data-i18n="periodic.title">Mendeleyev davriy jadvali</h1>
+        <p class="text-muted" data-i18n="periodic.subtitle">118 ta kimyoviy element</p>
+      </div>
+
+      <div class="pt-controls">
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all" data-i18n="periodic.filterAll">Barchasi</button>
+          <button class="filter-btn" data-filter="alkali" data-i18n="periodic.alkali">Ishqoriy</button>
+          <button class="filter-btn" data-filter="alkaline" data-i18n="periodic.alkalineEarth">Ishqoriy-yer</button>
+          <button class="filter-btn" data-filter="transition" data-i18n="periodic.transition">O‘tish</button>
+          <button class="filter-btn" data-filter="metalloid" data-i18n="periodic.metalloid">Yarim metall</button>
+          <button class="filter-btn" data-filter="nonmetal" data-i18n="periodic.nonmetal">Metallmas</button>
+          <button class="filter-btn" data-filter="halogen" data-i18n="periodic.halogen">Galogen</button>
+          <button class="filter-btn" data-filter="noble" data-i18n="periodic.noble">Inert gaz</button>
+          <button class="filter-btn" data-filter="lanthanide" data-i18n="periodic.lanthanide">Lantanoid</button>
+          <button class="filter-btn" data-filter="actinide" data-i18n="periodic.actinide">Aktinoid</button>
+        </div>
+        <div class="pt-search">
+          <i data-lucide="search"></i>
+          <input type="text" id="elementSearch" data-i18n-placeholder="periodic.search" placeholder="Element qidirish...">
+        </div>
+      </div>
+
+      <div id="periodicTable"></div>
+
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color cat-alkali"></div> Ishqoriy</div>
+        <div class="legend-item"><div class="legend-color cat-alkaline"></div> Ishqoriy-yer</div>
+        <div class="legend-item"><div class="legend-color cat-transition"></div> O‘tish</div>
+        <div class="legend-item"><div class="legend-color cat-post-transition"></div> O‘tishdan keyin</div>
+        <div class="legend-item"><div class="legend-color cat-metalloid"></div> Yarim metall</div>
+        <div class="legend-item"><div class="legend-color cat-nonmetal"></div> Metallmas</div>
+        <div class="legend-item"><div class="legend-color cat-halogen"></div> Galogen</div>
+        <div class="legend-item"><div class="legend-color cat-noble"></div> Inert gaz</div>
+        <div class="legend-item"><div class="legend-color cat-lanthanide"></div> Lantanoid</div>
+        <div class="legend-item"><div class="legend-color cat-actinide"></div> Aktinoid</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Element Modal -->
+  <div class="modal" id="elementModal">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div class="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;padding-top:0">
+        <span>© 2025 kimyo.uz</span>
+        <span data-i18n="slogan">Kimyoni tushunish endi oson!</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/periodic-table.js"></script>
+</body>
+</html>

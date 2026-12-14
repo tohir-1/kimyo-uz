@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/favicon.svg">
+  <title>Kimyoviy Kalkulyator — Kimyo.uz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .calc-page { padding: 40px 0 80px; }
+    .calc-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+    .calc-tab {
+      padding: 10px 18px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+    .calc-tab:hover { color: var(--accent); background: rgba(34,211,238,0.08); }
+    .calc-tab.active {
+      background: var(--gradient-accent);
+      color: #0B1220;
+    }
+    .calc-panel { display: none; }
+    .calc-panel.active { display: block; }
+    .calc-form {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      max-width: 500px;
+    }
+    .calc-form .form-group { margin-bottom: 16px; }
+    .calc-form label { display: block; font-weight: 500; margin-bottom: 6px; font-size: 0.9rem; }
+    .calc-form input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .calc-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(34,211,238,0.15); }
+    .calc-result-card {
+      margin-top: 24px;
+      padding: 24px;
+      background: var(--bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+    }
+    .result-value {
+      font-size: 2rem;
+      font-weight: 800;
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .result-value span { font-size: 1rem; -webkit-text-fill-color: var(--text-muted); }
+    .result-formula { margin: 8px 0 16px; color: var(--text-muted); font-family: var(--font-mono); }
+    .result-steps h4 { margin-bottom: 8px; font-size: 0.95rem; }
+    .result-steps ul { padding-left: 20px; margin-bottom: 12px; }
+    .result-steps li { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 4px; }
+    .error-msg { color: var(--danger); font-weight: 500; }
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .calc-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><div class="logo-icon">⚗</div><span>kimyo.uz</span></a>
+      <nav class="nav-desktop">
+        <a href="index.html" data-i18n="nav.home">Bosh sahifa</a>
+        <a href="courses.html" data-i18n="nav.courses">Kurslar</a>
+        <a href="periodic-table.html" data-i18n="nav.elements">Elementlar</a>
+        <a href="calculator.html" class="active" data-i18n="nav.calculator">Kalkulyator</a>
+        <a href="quiz.html" data-i18n="nav.quiz">Testlar</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="uz">UZ</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="theme-toggle"><i data-lucide="moon"></i></button>
+        <button class="burger-menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-overlay"></div>
+  <nav class="mobile-nav">
+    <a href="index.html" data-i18n="nav.home">Bosh sahifa</a>
+    <a href="periodic-table.html" data-i18n="nav.elements">Elementlar</a>
+    <a href="calculator.html" data-i18n="nav.calculator">Kalkulyator</a>
+    <a href="quiz.html" data-i18n="nav.quiz">Testlar</a>
+    <div class="lang-switcher mt-3">
+      <button class="lang-btn active" data-lang="uz">UZ</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </nav>
+
+  <main class="calc-page" id="calculatorApp">
+    <div class="container">
+      <div class="page-header">
+        <h1 data-i18n="calc.title">Kimyoviy Formula Kalkulyatori</h1>
+        <p class="text-muted" data-i18n="calc.subtitle">Molyar massa, miqdor, konsentratsiya va boshqalar</p>
+      </div>
+
+      <div class="calc-tabs">
+        <button class="calc-tab active" data-panel="panel-molar" data-i18n="calc.molarMass">Molyar massa</button>
+        <button class="calc-tab" data-panel="panel-amount" data-i18n="calc.amount">Modda miqdori</button>
+        <button class="calc-tab" data-panel="panel-mass" data-i18n="calc.mass">Massa</button>
+        <button class="calc-tab" data-panel="panel-molecules" data-i18n="calc.molecules">Molekulalar soni</button>
+        <button class="calc-tab" data-panel="panel-conc" data-i18n="calc.concentration">Konsentratsiya</button>
+      </div>
+
+      <!-- Molar Mass -->
+      <div class="calc-panel active" id="panel-molar">
+        <div class="calc-layout">
+          <div class="calc-form">
+            <div class="form-group">
+              <label data-i18n="calc.formula">Formula</label>
+              <input type="text" id="molarFormula" placeholder="H2O, CO2, NaCl, Ca(OH)2, C6H12O6">
+            </div>
+            <button class="btn btn-primary" id="calcMolarBtn" data-i18n="calc.calculate">Hisoblash</button>
+          </div>
+          <div id="molarResult"></div>
+        </div>
+      </div>
+
+      <!-- Amount n = m/M -->
+      <div class="calc-panel" id="panel-amount">
+        <div class="calc-layout">
+          <div class="calc-form">
+            <div class="form-group">
+              <label data-i18n="calc.formula">Formula</label>
+              <input type="text" id="amountFormula" placeholder="H2O">
+            </div>
+            <div class="form-group">
+              <label>Massa (g)</label>
+              <input type="number" id="amountMass" placeholder="18" step="any">
+            </div>
+            <button class="btn btn-primary" id="calcAmountBtn" data-i18n="calc.calculate">Hisoblash</button>
+          </div>
+          <div id="amountResult"></div>
+        </div>
+      </div>
+
+      <!-- Mass m = n×M -->
+      <div class="calc-panel" id="panel-mass">
+        <div class="calc-layout">
+          <div class="calc-form">
+            <div class="form-group">
+              <label data-i18n="calc.formula">Formula</label>
+              <input type="text" id="massFormula" placeholder="H2O">
+            </div>
+            <div class="form-group">
+              <label>Miqdor n (mol)</label>
+              <input type="number" id="massAmount" placeholder="1" step="any">
+            </div>
+            <button class="btn btn-primary" id="calcMassBtn" data-i18n="calc.calculate">Hisoblash</button>
+          </div>
+          <div id="massResult"></div>
+        </div>
+      </div>
+
+      <!-- Molecules -->
+      <div class="calc-panel" id="panel-molecules">
+        <div class="calc-layout">
+          <div class="calc-form">
+            <div class="form-group">
+              <label>Miqdor n (mol)</label>
+              <input type="number" id="molAmount" placeholder="1" step="any">
+            </div>
+            <button class="btn btn-primary" id="calcMoleculesBtn" data-i18n="calc.calculate">Hisoblash</button>
+          </div>
+          <div id="moleculesResult"></div>
+        </div>
+      </div>
+
+      <!-- Concentration -->
+      <div class="calc-panel" id="panel-conc">
+        <div class="calc-layout">
+          <div class="calc-form">
+            <div class="form-group">
+              <label>Miqdor n (mol)</label>
+              <input type="number" id="concAmount" placeholder="0.5" step="any">
+            </div>
+            <div class="form-group">
+              <label>Hajm V (L)</label>
+              <input type="number" id="concVolume" placeholder="1" step="any">
+            </div>
+            <button class="btn btn-primary" id="calcConcBtn" data-i18n="calc.calculate">Hisoblash</button>
+          </div>
+          <div id="concResult"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;padding-top:0">
+        <span>© 2025 kimyo.uz</span>
+        <span data-i18n="slogan">Kimyoni tushunish endi oson!</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/calculator.js"></script>
+</body>
+</html>

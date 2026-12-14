@@ -1,0 +1,654 @@
+[
+  {
+    "id": "basics-1",
+    "title": { "uz": "Kimyo asoslari", "ru": "Основы химии", "en": "Chemistry Basics" },
+    "level": "beginner",
+    "timeLimit": 300,
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "question": {
+          "uz": "Atomning musbat zaryadli zarrasi nima deb ataladi?",
+          "ru": "Как называется положительно заряженная частица атома?",
+          "en": "What is the positively charged particle of an atom called?"
+        },
+        "options": {
+          "uz": ["Elektron", "Proton", "Neytron", "Foton"],
+          "ru": ["Электрон", "Протон", "Нейтрон", "Фотон"],
+          "en": ["Electron", "Proton", "Neutron", "Photon"]
+        },
+        "correct": 1,
+        "explanation": {
+          "uz": "Proton — atom yadrosidagi musbat zaryadli zarra. Elektron manfiy, neytron neytral.",
+          "ru": "Протон — положительно заряженная частица в ядре атома. Электрон отрицательный, нейтрон нейтрален.",
+          "en": "Proton is the positively charged particle in the atomic nucleus. Electron is negative, neutron is neutral."
+        }
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "question": {
+          "uz": "Suvning kimyoviy formulasi qaysi?",
+          "ru": "Какая химическая формула воды?",
+          "en": "What is the chemical formula of water?"
+        },
+        "options": {
+          "uz": ["H2O", "CO2", "NaCl", "O2"],
+          "ru": ["H2O", "CO2", "NaCl", "O2"],
+          "en": ["H2O", "CO2", "NaCl", "O2"]
+        },
+        "correct": 0,
+        "explanation": {
+          "uz": "Suv — H₂O: ikkita vodorod va bitta kislorod atomidan iborat.",
+          "ru": "Вода — H₂O: состоит из двух атомов водорода и одного атома кислорода.",
+          "en": "Water is H₂O: consists of two hydrogen atoms and one oxygen atom."
+        }
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "question": {
+          "uz": "Davriy jadvalda elementlar qanday tartibda joylashgan?",
+          "ru": "В каком порядке расположены элементы в периодической таблице?",
+          "en": "In what order are elements arranged in the periodic table?"
+        },
+        "options": {
+          "uz": ["Atom massasi bo‘yicha", "Atom raqami bo‘yicha", "Alifbo tartibida", "Kashf etilgan yili bo‘yicha"],
+          "ru": ["По атомной массе", "По атомному номеру", "По алфавиту", "По году открытия"],
+          "en": ["By atomic mass", "By atomic number", "Alphabetically", "By year of discovery"]
+        },
+        "correct": 1,
+        "explanation": {
+          "uz": "Zamonaviy davriy jadvalda elementlar atom raqami (protonlar soni) bo‘yicha joylashgan.",
+          "ru": "В современной периодической таблице элементы расположены по атомному номеру (числу протонов).",
+          "en": "In the modern periodic table, elements are arranged by atomic number (number of protons)."
+        }
+      },
+      {
+        "id": "q4",
+        "type": "truefalse",
+        "question": {
+          "uz": "Elektron manfiy zaryadga ega.",
+          "ru": "Электрон имеет отрицательный заряд.",
+          "en": "An electron has a negative charge."
+        },
+        "options": {
+          "uz": ["To‘g‘ri", "Noto‘g‘ri"],
+          "ru": ["Верно", "Неверно"],
+          "en": ["True", "False"]
+        },
+        "correct": 0,
+        "explanation": {
+          "uz": "Ha, elektron manfiy zaryadli zarra.",
+          "ru": "Да, электрон — отрицательно заряженная частица.",
+          "en": "Yes, the electron is a negatively charged particle."
+        }
+      },
+      {
+        "id": "q5",
+        "type": "single",
+        "question": {
+          "uz": "Qaysi element eng engil?",
+          "ru": "Какой элемент самый лёгкий?",
+          "en": "Which element is the lightest?"
+        },
+        "options": {
+          "uz": ["Geliy", "Vodorod", "Litiy", "Uglerod"],
+          "ru": ["Гелий", "Водород", "Литий", "Углерод"],
+          "en": ["Helium", "Hydrogen", "Lithium", "Carbon"]
+        },
+        "correct": 1,
+        "explanation": {
+          "uz": "Vodorod (H) — eng engil element, atom massasi ≈ 1.",
+          "ru": "Водород (H) — самый лёгкий элемент, атомная масса ≈ 1.",
+          "en": "Hydrogen (H) is the lightest element, atomic mass ≈ 1."
+        }
+      },
+      {
+        "id": "q6",
+        "type": "single",
+        "question": {
+          "uz": "NaCl nima?",
+          "ru": "Что такое NaCl?",
+          "en": "What is NaCl?"
+        },
+        "options": {
+          "uz": ["Suv", "Osh tuzi", "Qand", "Spirt"],
+          "ru": ["Вода", "Поваренная соль", "Сахар", "Спирт"],
+          "en": ["Water", "Table salt", "Sugar", "Alcohol"]
+        },
+        "correct": 1,
+        "explanation": {
+          "uz": "NaCl — natriy xlorid, oddiy osh tuzi.",
+          "ru": "NaCl — хлорид натрия, обычная поваренная соль.",
+          "en": "NaCl is sodium chloride, common table salt."
+        }
+      },
+      {
+        "id": "q7",
+        "type": "single",
+        "question": {
+          "uz": "Kislorodning atom raqami nechta?",
+          "ru": "Какой атомный номер у кислорода?",
+          "en": "What is the atomic number of oxygen?"
+        },
+        "options": {
+          "uz": ["6", "7", "8", "16"],
+          "ru": ["6", "7", "8", "16"],
+          "en": ["6", "7", "8", "16"]
+        },
+        "correct": 2,
+        "explanation": {
+          "uz": "Kislorod (O) atom raqami 8 — yadrosida 8 ta proton bor.",
+          "ru": "Кислород (O) имеет атомный номер 8 — в ядре 8 протонов.",
+          "en": "Oxygen (O) has atomic number 8 — 8 protons in the nucleus."
+        }
+      },
+      {
+        "id": "q8",
+        "type": "truefalse",
+        "question": {
+          "uz": "Metalllar odatda issiqlikni yaxshi o‘tkazadi.",
+          "ru": "Металлы обычно хорошо проводят тепло.",
+          "en": "Metals usually conduct heat well."
+        },
+        "options": {
+          "uz": ["To‘g‘ri", "Noto‘g‘ri"],
+          "ru": ["Верно", "Неверно"],
+          "en": ["True", "False"]
+        },
+        "correct": 0,
+        "explanation": {
+          "uz": "Ha, metalllar issiqlik va elektrni yaxshi o‘tkazadi.",
+          "ru": "Да, металлы хорошо проводят тепло и электричество.",
+          "en": "Yes, metals are good conductors of heat and electricity."
+        }
+      },
+      {
+        "id": "q9",
+        "type": "single",
+        "question": {
+          "uz": "CO₂ nima?",
+          "ru": "Что такое CO₂?",
+          "en": "What is CO₂?"
+        },
+        "options": {
+          "uz": ["Karbonat angidrid", "Suv", "Ammiak", "Metan"],
+          "ru": ["Углекислый газ", "Вода", "Аммиак", "Метан"],
+          "en": ["Carbon dioxide", "Water", "Ammonia", "Methane"]
+        },
+        "correct": 0,
+        "explanation": {
+          "uz": "CO₂ — karbonat angidrid (uglerod dioksidi).",
+          "ru": "CO₂ — углекислый газ (диоксид углерода).",
+          "en": "CO₂ is carbon dioxide."
+        }
+      },
+      {
+        "id": "q10",
+        "type": "single",
+        "question": {
+          "uz": "Qaysi zarra atom massasiga deyarli ta’sir qilmaydi?",
+          "ru": "Какая частица почти не влияет на массу атома?",
+          "en": "Which particle has almost no effect on atomic mass?"
+        },
+        "options": {
+          "uz": ["Proton", "Neytron", "Elektron", "Yadro"],
+          "ru": ["Протон", "Нейтрон", "Электрон", "Ядро"],
+          "en": ["Proton", "Neutron", "Electron", "Nucleus"]
+        },
+        "correct": 2,
+        "explanation": {
+          "uz": "Elektron massasi proton va neytronga nisbatan juda kichik.",
+          "ru": "Масса электрона очень мала по сравнению с протоном и нейтроном.",
+          "en": "The mass of an electron is very small compared to proton and neutron."
+        }
+      }
+    ]
+  },
+  {
+    "id": "bonds-1",
+    "title": { "uz": "Kimyoviy bog‘lanishlar", "ru": "Химические связи", "en": "Chemical Bonds" },
+    "level": "intermediate",
+    "timeLimit": 360,
+    "questions": [
+      {
+        "id": "b1",
+        "type": "single",
+        "question": {
+          "uz": "NaCl qanday bog‘lanish orqali hosil bo‘ladi?",
+          "ru": "Какой связью образуется NaCl?",
+          "en": "What type of bond forms NaCl?"
+        },
+        "options": {
+          "uz": ["Kovalent", "Ion", "Metall", "Vodorod"],
+          "ru": ["Ковалентная", "Ионная", "Металлическая", "Водородная"],
+          "en": ["Covalent", "Ionic", "Metallic", "Hydrogen"]
+        },
+        "correct": 1,
+        "explanation": {
+          "uz": "NaCl — ion bog‘lanish: natriy elektron beradi, xlor qabul qiladi.",
+          "ru": "NaCl — ионная связь: натрий отдаёт электрон, хлор принимает.",
+          "en": "NaCl is ionic: sodium donates an electron, chlorine accepts it."
+        }
+      },
+      {
+        "id": "b2",
+        "type": "single",
+        "question": {
+          "uz": "H₂ molekulasidagi bog‘lanish turi?",
+          "ru": "Тип связи в молекуле H₂?",
+          "en": "Type of bond in H₂ molecule?"
+        },
+        "options": {
+          "uz": ["Ion", "Kovalent (nopolar)", "Metall", "Kovalent (polar)"],
+          "ru": ["Ионная", "Ковалентная (неполярная)", "Металлическая", "Ковалентная (полярная)"],
+          "en": ["Ionic", "Covalent (nonpolar)", "Metallic", "Covalent (polar)"]
+        },
+        "correct": 1,
+        "explanation": {
+          "uz": "H₂ da ikki bir xil atom elektronlarni teng ulashadi — nopolar kovalent bog‘lanish.",
+          "ru": "В H₂ два одинаковых атома делят электроны поровну — неполярная ковалентная связь.",
+          "en": "In H₂ two identical atoms share electrons equally — nonpolar covalent bond."
+        }
+      },
+      {
+        "id": "b3",
+        "type": "truefalse",
+        "question": {
+          "uz": "Metall bog‘lanishda elektronlar erkin harakatlanadi.",
+          "ru": "В металлической связи электроны свободно перемещаются.",
+          "en": "In metallic bonding electrons move freely."
+        },
+        "options": {
+          "uz": ["To‘g‘ri", "Noto‘g‘ri"],
+          "ru": ["Верно", "Неверно"],
+          "en": ["True", "False"]
+        },
+        "correct": 0,
+        "explanation": {
+          "uz": "Ha, metall bog‘lanishda delokalizatsiyalangan elektronlar mavjud.",
+          "ru": "Да, в металлической связи есть делокализованные электроны.",
+          "en": "Yes, metallic bonding involves delocalized electrons."
+        }
+      },
+      {
+        "id": "b4",
+        "type": "single",
+        "question": {
+          "uz": "Eng elektrmanfiy element qaysi?",
+          "ru": "Какой элемент самый электроотрицательный?",
+          "en": "Which element is the most electronegative?"
+        },
+        "options": {
+          "uz": ["Kislorod", "Azot", "Ftor", "Xlor"],
+          "ru": ["Кислород", "Азот", "Фтор", "Хлор"],
+          "en": ["Oxygen", "Nitrogen", "Fluorine", "Chlorine"]
+        },
+        "correct": 2,
+        "explanation": {
+          "uz": "Ftor (F) — eng elektrmanfiy element (≈ 3.98).",
+          "ru": "Фтор (F) — самый электроотрицательный элемент (≈ 3.98).",
+          "en": "Fluorine (F) is the most electronegative element (≈ 3.98)."
+        }
+      },
+      {
+        "id": "b5",
+        "type": "single",
+        "question": {
+          "uz": "H₂O dagi bog‘lanish turi?",
+          "ru": "Тип связи в H₂O?",
+          "en": "Bond type in H₂O?"
+        },
+        "options": {
+          "uz": ["Ion", "Nopolar kovalent", "Polar kovalent", "Metall"],
+          "ru": ["Ионная", "Неполярная ковалентная", "Полярная ковалентная", "Металлическая"],
+          "en": ["Ionic", "Nonpolar covalent", "Polar covalent", "Metallic"]
+        },
+        "correct": 2,
+        "explanation": {
+          "uz": "H va O o‘rtasida elektronlar teng bo‘linmaydi — polar kovalent bog‘lanish.",
+          "ru": "Между H и O электроны делятся неравномерно — полярная ковалентная связь.",
+          "en": "Electrons are not shared equally between H and O — polar covalent bond."
+        }
+      },
+      {
+        "id": "b6",
+        "type": "single",
+        "question": {
+          "uz": "Qaysi bog‘lanish metallarda mavjud?",
+          "ru": "Какая связь существует в металлах?",
+          "en": "What bond exists in metals?"
+        },
+        "options": {
+          "uz": ["Ion", "Kovalent", "Metall", "Vodorod"],
+          "ru": ["Ионная", "Ковалентная", "Металлическая", "Водородная"],
+          "en": ["Ionic", "Covalent", "Metallic", "Hydrogen"]
+        },
+        "correct": 2,
+        "explanation": {
+          "uz": "Metallarda metall bog‘lanish mavjud.",
+          "ru": "В металлах существует металлическая связь.",
+          "en": "Metals have metallic bonding."
+        }
+      },
+      {
+        "id": "b7",
+        "type": "truefalse",
+        "question": {
+          "uz": "Ion bog‘lanish odatda metall va metallmas o‘rtasida hosil bo‘ladi.",
+          "ru": "Ионная связь обычно образуется между металлом и неметаллом.",
+          "en": "Ionic bonds usually form between a metal and a nonmetal."
+        },
+        "options": {
+          "uz": ["To‘g‘ri", "Noto‘g‘ri"],
+          "ru": ["Верно", "Неверно"],
+          "en": ["True", "False"]
+        },
+        "correct": 0,
+        "explanation": {
+          "uz": "Ha, tipik ion birikmalar metall + metallmas.",
+          "ru": "Да, типичные ионные соединения — металл + неметалл.",
+          "en": "Yes, typical ionic compounds are metal + nonmetal."
+        }
+      },
+      {
+        "id": "b8",
+        "type": "single",
+        "question": {
+          "uz": "Kovalent bog‘lanishda elektronlar nima qiladi?",
+          "ru": "Что делают электроны при ковалентной связи?",
+          "en": "What do electrons do in a covalent bond?"
+        },
+        "options": {
+          "uz": ["Bir atomdan ikkinchisiga o‘tadi", "Umumiy juft hosil qiladi", "Erkin harakatlanadi", "Yo‘qoladi"],
+          "ru": ["Переходят от одного атома к другому", "Образуют общую пару", "Свободно перемещаются", "Исчезают"],
+          "en": ["Transfer from one atom to another", "Form a shared pair", "Move freely", "Disappear"]
+        },
+        "correct": 1,
+        "explanation": {
+          "uz": "Kovalent bog‘lanishda atomlar elektron juftini umumiy qilib oladi.",
+          "ru": "При ковалентной связи атомы образуют общую электронную пару.",
+          "en": "In a covalent bond atoms share a pair of electrons."
+        }
+      }
+    ]
+  },
+  {
+    "id": "reactions-1",
+    "title": { "uz": "Kimyoviy reaksiyalar", "ru": "Химические реакции", "en": "Chemical Reactions" },
+    "level": "intermediate",
+    "timeLimit": 400,
+    "questions": [
+      {
+        "id": "r1",
+        "type": "single",
+        "question": {
+          "uz": "2H₂ + O₂ → 2H₂O reaksiyasi qanday tur?",
+          "ru": "Какой тип реакции: 2H₂ + O₂ → 2H₂O?",
+          "en": "What type of reaction is 2H₂ + O₂ → 2H₂O?"
+        },
+        "options": {
+          "uz": ["Parçalanish", "Birikish", "O‘rin almaşish", "Almashish"],
+          "ru": ["Разложения", "Соединения", "Замещения", "Обмена"],
+          "en": ["Decomposition", "Combination", "Displacement", "Exchange"]
+        },
+        "correct": 1,
+        "explanation": {
+          "uz": "Ikki moddadan bitta modda hosil bo‘ladi — birikish reaksiyasi.",
+          "ru": "Из двух веществ образуется одно — реакция соединения.",
+          "en": "Two substances form one — combination reaction."
+        }
+      },
+      {
+        "id": "r2",
+        "type": "single",
+        "question": {
+          "uz": "CaCO₃ → CaO + CO₂ reaksiyasi qanday tur?",
+          "ru": "Какой тип: CaCO₃ → CaO + CO₂?",
+          "en": "What type is CaCO₃ → CaO + CO₂?"
+        },
+        "options": {
+          "uz": ["Birikish", "Parçalanish", "O‘rin almaşish", "Neytrallanish"],
+          "ru": ["Соединения", "Разложения", "Замещения", "Нейтрализации"],
+          "en": ["Combination", "Decomposition", "Displacement", "Neutralization"]
+        },
+        "correct": 1,
+        "explanation": {
+          "uz": "Bitta modda ikki yoki undan ortiq moddaga bo‘linadi — parchalanish.",
+          "ru": "Одно вещество распадается на два или более — разложение.",
+          "en": "One substance breaks into two or more — decomposition."
+        }
+      },
+      {
+        "id": "r3",
+        "type": "truefalse",
+        "question": {
+          "uz": "Reaksiya tenglamasida massa saqlanish qonuni amal qiladi.",
+          "ru": "В уравнении реакции действует закон сохранения массы.",
+          "en": "The law of conservation of mass applies in reaction equations."
+        },
+        "options": {
+          "uz": ["To‘g‘ri", "Noto‘g‘ri"],
+          "ru": ["Верно", "Неверно"],
+          "en": ["True", "False"]
+        },
+        "correct": 0,
+        "explanation": {
+          "uz": "Ha, reaksiyadan oldin va keyin atomlar soni bir xil bo‘lishi kerak.",
+          "ru": "Да, число атомов до и после реакции должно быть одинаковым.",
+          "en": "Yes, the number of atoms before and after must be the same."
+        }
+      },
+      {
+        "id": "r4",
+        "type": "single",
+        "question": {
+          "uz": "Kislota + asos → ? + suv",
+          "ru": "Кислота + основание → ? + вода",
+          "en": "Acid + base → ? + water"
+        },
+        "options": {
+          "uz": ["Tuz", "Oksid", "Vodorod", "Kislorod"],
+          "ru": ["Соль", "Оксид", "Водород", "Кислород"],
+          "en": ["Salt", "Oxide", "Hydrogen", "Oxygen"]
+        },
+        "correct": 0,
+        "explanation": {
+          "uz": "Kislota va asos neytrallanish reaksiyasida tuz va suv hosil qiladi.",
+          "ru": "Кислота и основание в реакции нейтрализации образуют соль и воду.",
+          "en": "Acid and base form salt and water in neutralization."
+        }
+      },
+      {
+        "id": "r5",
+        "type": "single",
+        "question": {
+          "uz": "Qaysi reaksiya eksotermik?",
+          "ru": "Какая реакция экзотермическая?",
+          "en": "Which reaction is exothermic?"
+        },
+        "options": {
+          "uz": ["Issiqlik yutiladi", "Issiqlik ajraladi", "Harorat o‘zgarmaydi", "Yorug‘lik yutiladi"],
+          "ru": ["Тепло поглощается", "Тепло выделяется", "Температура не меняется", "Свет поглощается"],
+          "en": ["Heat is absorbed", "Heat is released", "Temperature doesn't change", "Light is absorbed"]
+        },
+        "correct": 1,
+        "explanation": {
+          "uz": "Eksotermik reaksiyada issiqlik ajralib chiqadi.",
+          "ru": "В экзотермической реакции тепло выделяется.",
+          "en": "In an exothermic reaction heat is released."
+        }
+      },
+      {
+        "id": "r6",
+        "type": "single",
+        "question": {
+          "uz": "2Na + 2H₂O → 2NaOH + H₂ — bu qanday reaksiya?",
+          "ru": "2Na + 2H₂O → 2NaOH + H₂ — какой тип?",
+          "en": "2Na + 2H₂O → 2NaOH + H₂ — what type?"
+        },
+        "options": {
+          "uz": ["Birikish", "Parçalanish", "O‘rin almaşish", "Almashish"],
+          "ru": ["Соединения", "Разложения", "Замещения", "Обмена"],
+          "en": ["Combination", "Decomposition", "Displacement", "Exchange"]
+        },
+        "correct": 2,
+        "explanation": {
+          "uz": "Metall suvdagi vodorodni siqib chiqaradi — o‘rin almaşish.",
+          "ru": "Металл вытесняет водород из воды — замещение.",
+          "en": "Metal displaces hydrogen from water — displacement."
+        }
+      },
+      {
+        "id": "r7",
+        "type": "truefalse",
+        "question": {
+          "uz": "Katalizator reaksiya mahsulotini o‘zgartiradi.",
+          "ru": "Катализатор изменяет продукты реакции.",
+          "en": "A catalyst changes the products of a reaction."
+        },
+        "options": {
+          "uz": ["To‘g‘ri", "Noto‘g‘ri"],
+          "ru": ["Верно", "Неверно"],
+          "en": ["True", "False"]
+        },
+        "correct": 1,
+        "explanation": {
+          "uz": "Noto‘g‘ri. Katalizator faqat tezlikni oshiradi, mahsulotni o‘zgartirmaydi.",
+          "ru": "Неверно. Катализатор только ускоряет реакцию, не меняя продукты.",
+          "en": "False. A catalyst only speeds up the reaction, it does not change products."
+        }
+      },
+      {
+        "id": "r8",
+        "type": "single",
+        "question": {
+          "uz": "Tenglamani tenglashtirishda nima saqlanadi?",
+          "ru": "Что сохраняется при уравнивании?",
+          "en": "What is conserved when balancing equations?"
+        },
+        "options": {
+          "uz": ["Molekulalar soni", "Atomlar soni", "Hajm", "Rang"],
+          "ru": ["Число молекул", "Число атомов", "Объём", "Цвет"],
+          "en": ["Number of molecules", "Number of atoms", "Volume", "Color"]
+        },
+        "correct": 1,
+        "explanation": {
+          "uz": "Har bir element atomlari soni chap va o‘ng tomonda teng bo‘lishi kerak.",
+          "ru": "Число атомов каждого элемента слева и справа должно быть равным.",
+          "en": "The number of atoms of each element must be equal on both sides."
+        }
+      }
+    ]
+  },
+  {
+    "id": "olympiad-1",
+    "title": { "uz": "Olimpiada savollari", "ru": "Олимпиадные вопросы", "en": "Olympiad Questions" },
+    "level": "olympiad",
+    "timeLimit": 600,
+    "questions": [
+      {
+        "id": "o1",
+        "type": "single",
+        "question": {
+          "uz": "0.5 mol H₂SO₄ da nechta kislorod atomi bor?",
+          "ru": "Сколько атомов кислорода в 0.5 моль H₂SO₄?",
+          "en": "How many oxygen atoms in 0.5 mol of H₂SO₄?"
+        },
+        "options": {
+          "uz": ["1.204×10²⁴", "6.022×10²³", "2.408×10²⁴", "3.011×10²³"],
+          "ru": ["1.204×10²⁴", "6.022×10²³", "2.408×10²⁴", "3.011×10²³"],
+          "en": ["1.204×10²⁴", "6.022×10²³", "2.408×10²⁴", "3.011×10²³"]
+        },
+        "correct": 0,
+        "explanation": {
+          "uz": "1 mol H₂SO₄ da 4 mol O. 0.5 mol da 2 mol O = 2 × 6.022×10²³ = 1.204×10²⁴.",
+          "ru": "В 1 моль H₂SO₄ — 4 моль O. В 0.5 моль — 2 моль O = 1.204×10²⁴.",
+          "en": "1 mol H₂SO₄ has 4 mol O. 0.5 mol has 2 mol O = 1.204×10²⁴."
+        }
+      },
+      {
+        "id": "o2",
+        "type": "single",
+        "question": {
+          "uz": "pH = 3 bo‘lgan eritmada [H⁺] qancha?",
+          "ru": "Чему равен [H⁺] при pH = 3?",
+          "en": "What is [H⁺] when pH = 3?"
+        },
+        "options": {
+          "uz": ["10⁻³ mol/L", "10³ mol/L", "3 mol/L", "0.3 mol/L"],
+          "ru": ["10⁻³ моль/л", "10³ моль/л", "3 моль/л", "0.3 моль/л"],
+          "en": ["10⁻³ mol/L", "10³ mol/L", "3 mol/L", "0.3 mol/L"]
+        },
+        "correct": 0,
+        "explanation": {
+          "uz": "pH = −log[H⁺], shuning uchun [H⁺] = 10⁻ᵖᴴ = 10⁻³ mol/L.",
+          "ru": "pH = −log[H⁺], поэтому [H⁺] = 10⁻ᵖᴴ = 10⁻³ моль/л.",
+          "en": "pH = −log[H⁺], so [H⁺] = 10⁻ᵖᴴ = 10⁻³ mol/L."
+        }
+      },
+      {
+        "id": "o3",
+        "type": "single",
+        "question": {
+          "uz": "Qaysi element elektron konfiguratsiyasi [Ne] 3s² 3p⁴?",
+          "ru": "Какой элемент имеет конфигурацию [Ne] 3s² 3p⁴?",
+          "en": "Which element has configuration [Ne] 3s² 3p⁴?"
+        },
+        "options": {
+          "uz": ["Fosfor", "Oltingugurt", "Xlor", "Argon"],
+          "ru": ["Фосфор", "Сера", "Хлор", "Аргон"],
+          "en": ["Phosphorus", "Sulfur", "Chlorine", "Argon"]
+        },
+        "correct": 1,
+        "explanation": {
+          "uz": "[Ne] 3s² 3p⁴ — 16 elektron → oltingugurt (S).",
+          "ru": "[Ne] 3s² 3p⁴ — 16 электронов → сера (S).",
+          "en": "[Ne] 3s² 3p⁴ — 16 electrons → sulfur (S)."
+        }
+      },
+      {
+        "id": "o4",
+        "type": "truefalse",
+        "question": {
+          "uz": "Kuchli kislota to‘liq dissotsiatsiyalanadi.",
+          "ru": "Сильная кислота полностью диссоциирует.",
+          "en": "A strong acid fully dissociates."
+        },
+        "options": {
+          "uz": ["To‘g‘ri", "Noto‘g‘ri"],
+          "ru": ["Верно", "Неверно"],
+          "en": ["True", "False"]
+        },
+        "correct": 0,
+        "explanation": {
+          "uz": "Ha, kuchli kislotalar suvli eritmada deyarli 100% ionlarga bo‘linadi.",
+          "ru": "Да, сильные кислоты в водном растворе почти на 100% распадаются на ионы.",
+          "en": "Yes, strong acids almost completely ionize in aqueous solution."
+        }
+      },
+      {
+        "id": "o5",
+        "type": "single",
+        "question": {
+          "uz": "18 g suvda nechta molekula bor? (M=18 g/mol)",
+          "ru": "Сколько молекул в 18 г воды? (M=18 г/моль)",
+          "en": "How many molecules in 18 g of water? (M=18 g/mol)"
+        },
+        "options": {
+          "uz": ["6.022×10²³", "3.011×10²³", "1.204×10²⁴", "18"],
+          "ru": ["6.022×10²³", "3.011×10²³", "1.204×10²⁴", "18"],
+          "en": ["6.022×10²³", "3.011×10²³", "1.204×10²⁴", "18"]
+        },
+        "correct": 0,
+        "explanation": {
+          "uz": "n = 18/18 = 1 mol → N = 1 × N_A = 6.022×10²³ molekula.",
+          "ru": "n = 18/18 = 1 моль → N = 6.022×10²³ молекул.",
+          "en": "n = 18/18 = 1 mol → N = 6.022×10²³ molecules."
+        }
+      }
+    ]
+  }
+]

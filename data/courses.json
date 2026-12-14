@@ -1,0 +1,302 @@
+[
+  {
+    "id": "intro",
+    "title": { "uz": "Kimyoga kirish", "ru": "Введение в химию", "en": "Introduction to Chemistry" },
+    "description": {
+      "uz": "Kimyoning asosiy tushunchalari, atom, molekula, modda va aralashmalar haqida.",
+      "ru": "Основные понятия химии: атом, молекула, вещество и смеси.",
+      "en": "Basic concepts of chemistry: atom, molecule, substance and mixtures."
+    },
+    "level": "beginner",
+    "lessons": 12,
+    "hours": 6,
+    "icon": "⚛️",
+    "color": "linear-gradient(135deg, #0B1220, #1E3A5F)",
+    "topics": ["Atom", "Molekula", "Modda", "Aralashma", "Fizik va kimyoviy xossalar"]
+  },
+  {
+    "id": "atom",
+    "title": { "uz": "Atom tuzilishi", "ru": "Строение атома", "en": "Atomic Structure" },
+    "description": {
+      "uz": "Proton, neytron, elektron, elektron qobiqlar va atom modellari.",
+      "ru": "Протон, нейтрон, электрон, электронные оболочки и модели атома.",
+      "en": "Proton, neutron, electron, electron shells and atomic models."
+    },
+    "level": "beginner",
+    "lessons": 10,
+    "hours": 5,
+    "icon": "🔬",
+    "color": "linear-gradient(135deg, #1E3A5F, #3B82F6)",
+    "topics": ["Proton", "Neytron", "Elektron", "Elektron konfiguratsiya", "Atom modellari"]
+  },
+  {
+    "id": "elements",
+    "title": { "uz": "Kimyoviy elementlar", "ru": "Химические элементы", "en": "Chemical Elements" },
+    "description": {
+      "uz": "Elementlar, belgilar, atom raqami va atom massasi.",
+      "ru": "Элементы, символы, атомный номер и атомная масса.",
+      "en": "Elements, symbols, atomic number and atomic mass."
+    },
+    "level": "beginner",
+    "lessons": 8,
+    "hours": 4,
+    "icon": "🧪",
+    "color": "linear-gradient(135deg, #065F46, #10B981)",
+    "topics": ["Element", "Belgi", "Atom raqami", "Atom massasi"]
+  },
+  {
+    "id": "periodic",
+    "title": { "uz": "Davriy qonun", "ru": "Периодический закон", "en": "Periodic Law" },
+    "description": {
+      "uz": "Mendeleyev davriy qonuni, davrlar, guruhlar va qonuniyatlar.",
+      "ru": "Периодический закон Менделеева, периоды, группы и закономерности.",
+      "en": "Mendeleev periodic law, periods, groups and trends."
+    },
+    "level": "intermediate",
+    "lessons": 9,
+    "hours": 5,
+    "icon": "📊",
+    "color": "linear-gradient(135deg, #7C2D12, #F59E0B)",
+    "topics": ["Davriy qonun", "Davr", "Guruh", "Metallik xossa", "Elektrmanfiylik"]
+  },
+  {
+    "id": "bonds",
+    "title": { "uz": "Kimyoviy bog‘lanishlar", "ru": "Химические связи", "en": "Chemical Bonds" },
+    "description": {
+      "uz": "Ion, kovalent, metall bog‘lanishlar va ularning xossalari.",
+      "ru": "Ионная, ковалентная, металлическая связи и их свойства.",
+      "en": "Ionic, covalent, metallic bonds and their properties."
+    },
+    "level": "intermediate",
+    "lessons": 10,
+    "hours": 5,
+    "icon": "🔗",
+    "color": "linear-gradient(135deg, #1E3A5F, #8B5CF6)",
+    "topics": ["Ion bog‘lanish", "Kovalent bog‘lanish", "Metall bog‘lanish", "Polarlik"]
+  },
+  {
+    "id": "formulas",
+    "title": { "uz": "Kimyoviy formulalar", "ru": "Химические формулы", "en": "Chemical Formulas" },
+    "description": {
+      "uz": "Molekulyar, empirik formulalar, valentlik va indeks.",
+      "ru": "Молекулярные, эмпирические формулы, валентность и индексы.",
+      "en": "Molecular, empirical formulas, valence and indices."
+    },
+    "level": "beginner",
+    "lessons": 7,
+    "hours": 3.5,
+    "icon": "📐",
+    "color": "linear-gradient(135deg, #312E81, #6366F1)",
+    "topics": ["Molekulyar formula", "Empirik formula", "Valentlik"]
+  },
+  {
+    "id": "reactions",
+    "title": { "uz": "Kimyoviy reaksiyalar", "ru": "Химические реакции", "en": "Chemical Reactions" },
+    "description": {
+      "uz": "Reaksiya turlari, tenglamalar va reaksiya shartlari.",
+      "ru": "Типы реакций, уравнения и условия протекания.",
+      "en": "Reaction types, equations and reaction conditions."
+    },
+    "level": "intermediate",
+    "lessons": 12,
+    "hours": 6,
+    "icon": "⚡",
+    "color": "linear-gradient(135deg, #831843, #EC4899)",
+    "topics": ["Birikish", "Parçalanish", "O‘rin almaşish", "Almashish"]
+  },
+  {
+    "id": "equations",
+    "title": { "uz": "Reaksiya tenglamalari", "ru": "Уравнения реакций", "en": "Reaction Equations" },
+    "description": {
+      "uz": "Tenglamalarni yozish va koeffitsientlarni tenglashtirish.",
+      "ru": "Составление уравнений и уравнивание коэффициентов.",
+      "en": "Writing equations and balancing coefficients."
+    },
+    "level": "intermediate",
+    "lessons": 8,
+    "hours": 4,
+    "icon": "⚖️",
+    "color": "linear-gradient(135deg, #0C4A6E, #0EA5E9)",
+    "topics": ["Koeffitsient", "Tenglashtirish", "Massa saqlanish qonuni"]
+  },
+  {
+    "id": "redox",
+    "title": { "uz": "Oksidlanish-qaytarilish", "ru": "Окислительно-восстановительные", "en": "Redox Reactions" },
+    "description": {
+      "uz": "Oksidlanish darajasi, elektron balansi, oksidlovchi va qaytaruvchi.",
+      "ru": "Степень окисления, электронный баланс, окислитель и восстановитель.",
+      "en": "Oxidation state, electron balance, oxidizing and reducing agents."
+    },
+    "level": "advanced",
+    "lessons": 14,
+    "hours": 8,
+    "icon": "🔄",
+    "color": "linear-gradient(135deg, #8B5CF6, #22D3EE)",
+    "topics": ["Oksidlanish darajasi", "Elektron balansi", "Oksidlovchi", "Qaytaruvchi"]
+  },
+  {
+    "id": "acids-bases",
+    "title": { "uz": "Kislotalar va asoslar", "ru": "Кислоты и основания", "en": "Acids and Bases" },
+    "description": {
+      "uz": "Kislota va asoslar, pH, neytrallanish reaksiyasi.",
+      "ru": "Кислоты и основания, pH, реакция нейтрализации.",
+      "en": "Acids and bases, pH, neutralization reaction."
+    },
+    "level": "intermediate",
+    "lessons": 11,
+    "hours": 5.5,
+    "icon": "🧴",
+    "color": "linear-gradient(135deg, #9A3412, #F97316)",
+    "topics": ["Kislota", "Asos", "pH", "Neytrallanish", "Indikator"]
+  },
+  {
+    "id": "salts",
+    "title": { "uz": "Tuzlar", "ru": "Соли", "en": "Salts" },
+    "description": {
+      "uz": "Tuzlarning hosil bo‘lishi, turlari va xossalari.",
+      "ru": "Образование солей, виды и свойства.",
+      "en": "Formation of salts, types and properties."
+    },
+    "level": "intermediate",
+    "lessons": 8,
+    "hours": 4,
+    "icon": "🧂",
+    "color": "linear-gradient(135deg, #374151, #9CA3AF)",
+    "topics": ["O‘rta tuz", "Nordon tuz", "Asosli tuz", "Gidroliz"]
+  },
+  {
+    "id": "oxides",
+    "title": { "uz": "Oksidlar", "ru": "Оксиды", "en": "Oxides" },
+    "description": {
+      "uz": "Oksidlar turlari: asosli, kislotali, amfoter, befarq.",
+      "ru": "Виды оксидов: основные, кислотные, амфотерные, безразличные.",
+      "en": "Types of oxides: basic, acidic, amphoteric, neutral."
+    },
+    "level": "beginner",
+    "lessons": 7,
+    "hours": 3.5,
+    "icon": "🌫️",
+    "color": "linear-gradient(135deg, #1E293B, #64748B)",
+    "topics": ["Asosli oksid", "Kislotali oksid", "Amfoter oksid"]
+  },
+  {
+    "id": "organic",
+    "title": { "uz": "Organik kimyo", "ru": "Органическая химия", "en": "Organic Chemistry" },
+    "description": {
+      "uz": "Uglevodorodlar, funksional guruhlar va organik reaksiyalar.",
+      "ru": "Углеводороды, функциональные группы и органические реакции.",
+      "en": "Hydrocarbons, functional groups and organic reactions."
+    },
+    "level": "advanced",
+    "lessons": 18,
+    "hours": 10,
+    "icon": "🌿",
+    "color": "linear-gradient(135deg, #065F46, #10B981)",
+    "topics": ["Alkanlar", "Alkenlar", "Alkınlar", "Spirtlar", "Karbon kislotalar"]
+  },
+  {
+    "id": "inorganic",
+    "title": { "uz": "Anorganik kimyo", "ru": "Неорганическая химия", "en": "Inorganic Chemistry" },
+    "description": {
+      "uz": "Metallar, metallmaslar va ularning birikmalari.",
+      "ru": "Металлы, неметаллы и их соединения.",
+      "en": "Metals, nonmetals and their compounds."
+    },
+    "level": "intermediate",
+    "lessons": 14,
+    "hours": 7,
+    "icon": "⚒️",
+    "color": "linear-gradient(135deg, #44403C, #A8A29E)",
+    "topics": ["Metalllar", "Metallmaslar", "Ishqoriy metallar", "Galogenlar"]
+  },
+  {
+    "id": "solutions",
+    "title": { "uz": "Eritmalar", "ru": "Растворы", "en": "Solutions" },
+    "description": {
+      "uz": "Eritmalar, eruvchanlik, konsentratsiya va molyarlik.",
+      "ru": "Растворы, растворимость, концентрация и молярность.",
+      "en": "Solutions, solubility, concentration and molarity."
+    },
+    "level": "intermediate",
+    "lessons": 9,
+    "hours": 4.5,
+    "icon": "💧",
+    "color": "linear-gradient(135deg, #0E7490, #22D3EE)",
+    "topics": ["Eritma", "Eruvchanlik", "Konsentratsiya", "Molyarlik"]
+  },
+  {
+    "id": "electrochem",
+    "title": { "uz": "Elektrokimyo", "ru": "Электрохимия", "en": "Electrochemistry" },
+    "description": {
+      "uz": "Elektroliz, galvanik elementlar va elektrod potensiallari.",
+      "ru": "Электролиз, гальванические элементы и электродные потенциалы.",
+      "en": "Electrolysis, galvanic cells and electrode potentials."
+    },
+    "level": "advanced",
+    "lessons": 12,
+    "hours": 6,
+    "icon": "🔋",
+    "color": "linear-gradient(135deg, #1D4ED8, #60A5FA)",
+    "topics": ["Elektroliz", "Galvanik element", "Katod", "Anod"]
+  },
+  {
+    "id": "thermochem",
+    "title": { "uz": "Termokimyo", "ru": "Термохимия", "en": "Thermochemistry" },
+    "description": {
+      "uz": "Issiqlik effektlari, entalpiya va Hess qonuni.",
+      "ru": "Тепловые эффекты, энтальпия и закон Гесса.",
+      "en": "Heat effects, enthalpy and Hess's law."
+    },
+    "level": "advanced",
+    "lessons": 8,
+    "hours": 4,
+    "icon": "🔥",
+    "color": "linear-gradient(135deg, #DC2626, #F97316)",
+    "topics": ["Entalpiya", "Eksotermik", "Endotermik", "Hess qonuni"]
+  },
+  {
+    "id": "kinetics",
+    "title": { "uz": "Kimyoviy kinetika", "ru": "Химическая кинетика", "en": "Chemical Kinetics" },
+    "description": {
+      "uz": "Reaksiya tezligi, faollanish energiyasi va katalizatorlar.",
+      "ru": "Скорость реакции, энергия активации и катализаторы.",
+      "en": "Reaction rate, activation energy and catalysts."
+    },
+    "level": "advanced",
+    "lessons": 9,
+    "hours": 4.5,
+    "icon": "⏱️",
+    "color": "linear-gradient(135deg, #7C3AED, #A78BFA)",
+    "topics": ["Reaksiya tezligi", "Faollanish energiyasi", "Katalizator"]
+  },
+  {
+    "id": "equilibrium",
+    "title": { "uz": "Kimyoviy muvozanat", "ru": "Химическое равновесие", "en": "Chemical Equilibrium" },
+    "description": {
+      "uz": "Muvozanat doimiysi, Le Shatelye prinsipi.",
+      "ru": "Константа равновесия, принцип Ле Шателье.",
+      "en": "Equilibrium constant, Le Chatelier's principle."
+    },
+    "level": "advanced",
+    "lessons": 8,
+    "hours": 4,
+    "icon": "⚖️",
+    "color": "linear-gradient(135deg, #0F766E, #14B8A6)",
+    "topics": ["Muvozanat", "K", "Le Shatelye"]
+  },
+  {
+    "id": "analytical",
+    "title": { "uz": "Analitik kimyo", "ru": "Аналитическая химия", "en": "Analytical Chemistry" },
+    "description": {
+      "uz": "Sifat va miqdoriy tahlil, titrlash usullari.",
+      "ru": "Качественный и количественный анализ, методы титрования.",
+      "en": "Qualitative and quantitative analysis, titration methods."
+    },
+    "level": "advanced",
+    "lessons": 10,
+    "hours": 5,
+    "icon": "🔍",
+    "color": "linear-gradient(135deg, #4C1D95, #8B5CF6)",
+    "topics": ["Sifat tahlil", "Miqdoriy tahlil", "Titrlash"]
+  }
+]

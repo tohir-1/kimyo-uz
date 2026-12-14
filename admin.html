@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/favicon.svg">
+  <title>Admin Panel — Kimyo.uz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .admin-layout { display: flex; min-height: 100vh; }
+    .admin-sidebar {
+      width: 260px; background: var(--primary); color: #94A3B8;
+      display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 100;
+      transition: transform 0.3s;
+    }
+    .admin-sidebar .logo { padding: 24px 20px; color: #F8FAFC; border-bottom: 1px solid #1E293B; }
+    .admin-nav { flex: 1; padding: 16px 12px; overflow-y: auto; }
+    .admin-nav a {
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+      border-radius: var(--radius-sm); color: #94A3B8; font-weight: 500; font-size: 0.9rem;
+      margin-bottom: 2px; transition: all 0.2s;
+    }
+    .admin-nav a:hover, .admin-nav a.active { background: rgba(34,211,238,0.12); color: var(--accent); }
+    .admin-nav a i { width: 18px; height: 18px; flex-shrink: 0; }
+    .admin-nav .nav-section { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; padding: 16px 14px 8px; font-weight: 700; }
+    .admin-main { margin-left: 260px; flex: 1; background: var(--bg); min-height: 100vh; }
+    .admin-topbar {
+      height: 64px; background: var(--card-bg); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 28px; position: sticky; top: 0; z-index: 50;
+    }
+    .admin-content { padding: 28px; }
+    .admin-content h1 { font-size: 1.5rem; margin-bottom: 4px; }
+    .admin-content .subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 28px; }
+
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+    .stat-card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 20px; display: flex; align-items: center; gap: 16px;
+    }
+    .stat-icon {
+      width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .stat-icon.blue { background: rgba(59,130,246,0.15); }
+    .stat-icon.green { background: rgba(16,185,129,0.15); }
+    .stat-icon.purple { background: rgba(139,92,246,0.15); }
+    .stat-icon.orange { background: rgba(245,158,11,0.15); }
+    .stat-card .stat-val { font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+    .stat-card .stat-lbl { font-size: 0.8rem; color: var(--text-muted); }
+
+    .panel-card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      margin-bottom: 24px; overflow: hidden;
+    }
+    .panel-card-header {
+      display: flex; align-items: center; justify-content: space-between; padding: 16px 20px;
+      border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px;
+    }
+    .panel-card-header h3 { font-size: 1rem; }
+    .panel-card-body { padding: 0; overflow-x: auto; }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .admin-table th {
+      text-align: left; padding: 12px 16px; background: var(--bg); color: var(--text-muted);
+      font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em;
+      border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    .admin-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .admin-table tr:hover td { background: rgba(34,211,238,0.04); }
+    .admin-table .actions { display: flex; gap: 6px; }
+    .admin-table .actions button {
+      width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); transition: all 0.15s; border: 1px solid transparent;
+    }
+    .admin-table .actions button:hover { background: rgba(34,211,238,0.1); color: var(--accent); }
+    .admin-table .actions button.danger:hover { background: rgba(239,68,68,0.1); color: var(--danger); }
+
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 50px; font-size: 0.75rem; font-weight: 600;
+    }
+    .badge-green { background: #D1FAE5; color: #065F46; }
+    .badge-yellow { background: #FEF3C7; color: #92400E; }
+    .badge-red { background: #FEE2E2; color: #991B1B; }
+    .badge-blue { background: #DBEAFE; color: #1E40AF; }
+    .badge-purple { background: #F3E8FF; color: #6B21A8; }
+    [data-theme="dark"] .badge-green { background: #064E3B; color: #A7F3D0; }
+    [data-theme="dark"] .badge-yellow { background: #78350F; color: #FDE68A; }
+    [data-theme="dark"] .badge-red { background: #7F1D1D; color: #FECACA; }
+    [data-theme="dark"] .badge-blue { background: #1E3A8A; color: #BFDBFE; }
+    [data-theme="dark"] .badge-purple { background: #581C87; color: #E9D5FF; }
+
+    .search-box {
+      display: flex; align-items: center; gap: 8px; padding: 8px 14px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 50px; width: 220px;
+    }
+    .search-box input { flex: 1; background: none; border: none; color: var(--text); font-size: 0.875rem; outline: none; }
+    .search-box i { width: 16px; height: 16px; color: var(--text-muted); }
+
+    .section-panel { display: none; }
+    .section-panel.active { display: block; }
+
+    .login-gate {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: var(--gradient-hero);
+    }
+    .login-gate-card {
+      background: var(--card-bg); border-radius: var(--radius-xl); padding: 40px;
+      width: 100%; max-width: 400px; border: 1px solid var(--border); box-shadow: var(--shadow-xl);
+    }
+    .login-gate-card h2 { text-align: center; margin-bottom: 8px; }
+    .login-gate-card .hint { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 24px; }
+    .login-gate-card .form-group { margin-bottom: 16px; }
+    .login-gate-card label { display: block; font-weight: 500; margin-bottom: 6px; font-size: 0.9rem; }
+    .login-gate-card input {
+      width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--bg); color: var(--text);
+    }
+    .login-gate-card input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(34,211,238,0.15); }
+    .login-error { color: var(--danger); font-size: 0.85rem; margin-bottom: 12px; display: none; }
+
+    .empty-state { text-align: center; padding: 40px; color: var(--text-muted); }
+
+    .mobile-admin-toggle {
+      display: none; width: 40px; height: 40px; align-items: center; justify-content: center;
+      border-radius: 8px; color: var(--text);
+    }
+    @media (max-width: 900px) {
+      .admin-sidebar { transform: translateX(-100%); }
+      .admin-sidebar.open { transform: translateX(0); }
+      .admin-main { margin-left: 0; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .mobile-admin-toggle { display: flex; }
+    }
+    @media (max-width: 480px) {
+      .stats-row { grid-template-columns: 1fr; }
+      .admin-content { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Login Gate -->
+  <div id="loginGate" class="login-gate">
+    <div class="login-gate-card">
+      <div class="logo" style="justify-content:center;margin-bottom:20px">
+        <div class="logo-icon">⚗</div>
+        <span>kimyo.uz</span>
+      </div>
+      <h2>Admin Panel</h2>
+      <p class="hint">Faqat administratorlar uchun</p>
+      <div class="login-error" id="loginError">Login yoki parol noto‘g‘ri</div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="adminEmail" placeholder="admin@kimyo.uz" value="admin@kimyo.uz">
+      </div>
+      <div class="form-group">
+        <label>Parol</label>
+        <input type="password" id="adminPassword" placeholder="••••••••" value="admin123">
+      </div>
+      <button class="btn btn-primary" style="width:100%" id="adminLoginBtn">Kirish</button>
+      <p style="text-align:center;margin-top:16px;font-size:0.8rem;color:var(--text-muted)">
+        Demo: admin@kimyo.uz / admin123
+      </p>
+      <p style="text-align:center;margin-top:8px">
+        <a href="index.html" style="font-size:0.85rem;color:var(--accent)">← Bosh sahifa</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="adminDashboard" class="admin-layout" style="display:none">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚗</div>
+        <span>kimyo.uz</span>
+      </a>
+      <nav class="admin-nav">
+        <div class="nav-section">Asosiy</div>
+        <a href="#" class="nav-link active" data-section="dashboard">
+          <i data-lucide="layout-dashboard"></i> Dashboard
+        </a>
+        <a href="#" class="nav-link" data-section="users">
+          <i data-lucide="users"></i> Foydalanuvchilar
+        </a>
+        <div class="nav-section">Kontent</div>
+        <a href="#" class="nav-link" data-section="courses">
+          <i data-lucide="book-open"></i> Kurslar
+        </a>
+        <a href="#" class="nav-link" data-section="quizzes">
+          <i data-lucide="clipboard-list"></i> Testlar
+        </a>
+        <a href="#" class="nav-link" data-section="elements">
+          <i data-lucide="grid-3x3"></i> Elementlar
+        </a>
+        <div class="nav-section">Tizim</div>
+        <a href="#" class="nav-link" data-section="stats">
+          <i data-lucide="bar-chart-3"></i> Statistika
+        </a>
+        <a href="#" class="nav-link" data-section="settings">
+          <i data-lucide="settings"></i> Sozlamalar
+        </a>
+        <a href="#" id="adminLogout" style="margin-top:20px;color:#F87171">
+          <i data-lucide="log-out"></i> Chiqish
+        </a>
+      </nav>
+    </aside>
+
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="mobile-admin-toggle" id="sidebarToggle">
+            <i data-lucide="menu"></i>
+          </button>
+          <span id="sectionTitle" style="font-weight:700">Dashboard</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="theme-toggle"><i data-lucide="moon"></i></button>
+          <span style="font-size:0.875rem;font-weight:500" id="adminName">Admin</span>
+        </div>
+      </div>
+
+      <div class="admin-content">
+        <!-- Dashboard -->
+        <div class="section-panel active" id="section-dashboard">
+          <h1>Dashboard</h1>
+          <p class="subtitle">Platforma umumiy ko‘rinishi</p>
+          <div class="stats-row" id="dashStats"></div>
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3>So‘nggi faollik</h3>
+            </div>
+            <div class="panel-card-body">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>Vaqt</th><th>Foydalanuvchi</th><th>Harakat</th><th>Holat</th></tr>
+                </thead>
+                <tbody id="activityTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Users -->
+        <div class="section-panel" id="section-users">
+          <h1>Foydalanuvchilar</h1>
+          <p class="subtitle">Barcha ro‘yxatdan o‘tgan foydalanuvchilar</p>
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3>Ro‘yxat</h3>
+              <div style="display:flex;gap:10px;align-items:center">
+                <div class="search-box">
+                  <i data-lucide="search"></i>
+                  <input type="text" id="userSearch" placeholder="Qidirish...">
+                </div>
+                <button class="btn btn-primary btn-sm" id="addUserBtn">+ Qo‘shish</button>
+              </div>
+            </div>
+            <div class="panel-card-body">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>Ism</th><th>Email</th><th>Rol</th><th>Ball</th><th>Sana</th><th>Amallar</th></tr>
+                </thead>
+                <tbody id="usersTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Courses -->
+        <div class="section-panel" id="section-courses">
+          <h1>Kurslar</h1>
+          <p class="subtitle">Kurslarni boshqarish</p>
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3>Barcha kurslar</h3>
+              <button class="btn btn-primary btn-sm" id="addCourseBtn">+ Yangi kurs</button>
+            </div>
+            <div class="panel-card-body">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>Nomi</th><th>Daraja</th><th>Darslar</th><th>Soat</th><th>Amallar</th></tr>
+                </thead>
+                <tbody id="coursesTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quizzes -->
+        <div class="section-panel" id="section-quizzes">
+          <h1>Testlar</h1>
+          <p class="subtitle">Test va savollarni boshqarish</p>
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3>Testlar ro‘yxati</h3>
+              <button class="btn btn-primary btn-sm">+ Yangi test</button>
+            </div>
+            <div class="panel-card-body">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>Nomi</th><th>Daraja</th><th>Savollar</th><th>Vaqt</th><th>Amallar</th></tr>
+                </thead>
+                <tbody id="quizzesTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Elements -->
+        <div class="section-panel" id="section-elements">
+          <h1>Elementlar</h1>
+          <p class="subtitle">Davriy jadval elementlari</p>
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3>118 ta element</h3>
+              <div class="search-box">
+                <i data-lucide="search"></i>
+                <input type="text" id="elementAdminSearch" placeholder="Element qidirish...">
+              </div>
+            </div>
+            <div class="panel-card-body">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>#</th><th>Belgi</th><th>Nomi</th><th>Massa</th><th>Kategoriya</th><th>Amallar</th></tr>
+                </thead>
+                <tbody id="elementsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="section-panel" id="section-stats">
+          <h1>Statistika</h1>
+          <p class="subtitle">Platforma statistikasi</p>
+          <div class="stats-row" id="fullStats"></div>
+          <div class="panel-card">
+            <div class="panel-card-header"><h3>Test natijalari</h3></div>
+            <div class="panel-card-body">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>Test</th><th>Natija</th><th>Sana</th></tr>
+                </thead>
+                <tbody id="resultsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings -->
+        <div class="section-panel" id="section-settings">
+          <h1>Sozlamalar</h1>
+          <p class="subtitle">Platforma sozlamalari</p>
+          <div class="panel-card">
+            <div class="panel-card-header"><h3>Umumiy</h3></div>
+            <div style="padding:20px">
+              <div class="form-group">
+                <label>Sayt nomi</label>
+                <input type="text" class="form-control" value="kimyo.uz" id="settingSiteName">
+              </div>
+              <div class="form-group" style="margin-top:16px">
+                <label>Standart til</label>
+                <select class="form-control" id="settingLang">
+                  <option value="uz" selected>O‘zbek</option>
+                  <option value="ru">Русский</option>
+                  <option value="en">English</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" style="margin-top:20px" id="saveSettings">Saqlash</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/translations.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/periodic-table.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kimyo.uz — Zamonaviy kimyo ta'lim platformasi. Interaktiv darslar, virtual laboratoriya, Mendeleyev jadvali va testlar.">
+  <meta name="keywords" content="kimyo, chemistry, mendeleyev, laboratoriya, test, o'zbekiston, education">
+  <meta name="author" content="kimyo.uz">
+  <meta property="og:title" content="Kimyo.uz — Kimyoni tushunish endi oson!">
+  <meta property="og:description" content="Interaktiv darslar, virtual tajribalar va aqlli testlar orqali kimyoni oson o'rganing.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kimyo.uz">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/favicon.svg">
+  <title>Kimyo.uz — Kimyoni tushunish endi oson!</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚗</div>
+        <span>kimyo.uz</span>
+      </a>
+
+      <nav class="nav-desktop">
+        <a href="index.html" class="active" data-i18n="nav.home">Bosh sahifa</a>
+        <a href="courses.html" data-i18n="nav.courses">Kurslar</a>
+        <a href="periodic-table.html" data-i18n="nav.elements">Elementlar</a>
+        <a href="laboratory.html" data-i18n="nav.laboratory">Laboratoriya</a>
+        <a href="quiz.html" data-i18n="nav.quiz">Testlar</a>
+        <a href="ai-tutor.html" data-i18n="nav.aiTutor">AI Yordamchi</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="global-search">
+          <i data-lucide="search"></i>
+          <input type="text" data-i18n-placeholder="nav.search" placeholder="Qidirish...">
+          <div class="search-results"></div>
+        </div>
+
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="uz">UZ</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <i data-lucide="moon"></i>
+        </button>
+
+        <div class="auth-buttons">
+          <a href="login.html" class="btn btn-ghost btn-sm" data-i18n="nav.login">Kirish</a>
+          <a href="register.html" class="btn btn-primary btn-sm" data-i18n="nav.register">Ro‘yxatdan o‘tish</a>
+        </div>
+
+        <div class="user-menu hidden">
+          <a href="profile.html" class="btn btn-ghost btn-sm">
+            <i data-lucide="user"></i>
+            <span class="user-name">User</span>
+          </a>
+        </div>
+
+        <button class="burger-menu" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-overlay"></div>
+  <nav class="mobile-nav">
+    <a href="index.html" data-i18n="nav.home">Bosh sahifa</a>
+    <a href="courses.html" data-i18n="nav.courses">Kurslar</a>
+    <a href="periodic-table.html" data-i18n="nav.elements">Elementlar</a>
+    <a href="laboratory.html" data-i18n="nav.laboratory">Laboratoriya</a>
+    <a href="chemistry-3d.html" data-i18n="nav.chemistry3d">3D Kimyo</a>
+    <a href="reactions.html" data-i18n="nav.reactions">Reaksiyalar</a>
+    <a href="calculator.html" data-i18n="nav.calculator">Kalkulyator</a>
+    <a href="quiz.html" data-i18n="nav.quiz">Testlar</a>
+    <a href="ai-tutor.html" data-i18n="nav.aiTutor">AI Yordamchi</a>
+    <a href="dictionary.html" data-i18n="nav.dictionary">Lug‘at</a>
+    <a href="leaderboard.html" data-i18n="nav.leaderboard">Reyting</a>
+    <a href="profile.html" data-i18n="nav.profile">Profil</a>
+    <div class="lang-switcher mt-3">
+      <button class="lang-btn active" data-lang="uz">UZ</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i data-lucide="sparkles" style="width:16px;height:16px"></i>
+          <span data-i18n="slogan">Kimyoni tushunish endi oson!</span>
+        </div>
+        <h1 data-i18n="hero.title">Kimyo olamini kashf eting!</h1>
+        <p data-i18n="hero.subtitle">Kimyoni interaktiv darslar, virtual tajribalar va aqlli testlar orqali oson o‘rganing.</p>
+        <div class="hero-buttons">
+          <a href="courses.html" class="btn btn-primary btn-lg">
+            <i data-lucide="play" style="width:18px;height:18px"></i>
+            <span data-i18n="hero.startLearning">O‘rganishni boshlash</span>
+          </a>
+          <a href="periodic-table.html" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,0.3);color:#F1F5F9">
+            <i data-lucide="grid-3x3" style="width:18px;height:18px"></i>
+            <span data-i18n="hero.exploreElements">Elementlarni ko‘rish</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Floating molecules -->
+    <div class="molecule"></div>
+    <div class="molecule"></div>
+    <div class="molecule"></div>
+    <div class="molecule"></div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-value">12K+</div>
+          <div class="stat-label" data-i18n="stats.students">O‘quvchilar</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">20+</div>
+          <div class="stat-label" data-i18n="stats.courses">Kurslar</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">150+</div>
+          <div class="stat-label" data-i18n="stats.lessons">Darslar</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">118</div>
+          <div class="stat-label" data-i18n="stats.elements">Elementlar</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">500+</div>
+          <div class="stat-label" data-i18n="stats.quizzes">Testlar</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="sections.features">Imkoniyatlar</h2>
+        <p data-i18n="sections.whyUs">Nima uchun kimyo.uz?</p>
+      </div>
+      <div class="features-grid">
+        <div class="card feature-card">
+          <div class="feature-icon">📚</div>
+          <h3 data-i18n="nav.courses">Kurslar</h3>
+          <p>Noldan professional darajagacha interaktiv darslar va amaliy mashg‘ulotlar.</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon">⚗️</div>
+          <h3 data-i18n="nav.laboratory">Laboratoriya</h3>
+          <p>Xavfsiz virtual tajribalar orqali kimyoviy jarayonlarni o‘rganing.</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon">🔬</div>
+          <h3 data-i18n="nav.elements">Mendeleyev jadvali</h3>
+          <p>118 ta element haqida to‘liq ma'lumot, filter va qidiruv tizimi.</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon">🧪</div>
+          <h3 data-i18n="nav.chemistry3d">3D Molekulalar</h3>
+          <p>Three.js yordamida 3D atom va molekula modellarini aylantiring.</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon">📝</div>
+          <h3 data-i18n="nav.quiz">Testlar</h3>
+          <p>Boshlang‘ichdan olimpiadagacha turli darajadagi testlar va imtihonlar.</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3 data-i18n="nav.aiTutor">AI Yordamchi</h3>
+          <p>Kimyoga oid savollaringizga aqlli javoblar va tushuntirishlar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Courses -->
+  <section class="section" style="background: var(--secondary);">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="sections.popularCourses">Mashhur kurslar</h2>
+        <p data-i18n="courses.subtitle">Noldan professional darajagacha</p>
+      </div>
+      <div class="courses-grid">
+        <div class="card course-card">
+          <div class="course-image" style="background: linear-gradient(135deg, #0B1220, #1E3A5F);">
+            <span>⚛️</span>
+            <span class="course-badge" data-i18n="courses.beginner">Boshlang‘ich</span>
+          </div>
+          <div class="course-body">
+            <h3>Kimyoga kirish</h3>
+            <p>Kimyoning asosiy tushunchalari, atom, molekula va moddalar haqida.</p>
+            <div class="course-meta">
+              <span><i data-lucide="book-open" style="width:14px;height:14px"></i> 12 dars</span>
+              <span><i data-lucide="clock" style="width:14px;height:14px"></i> 6 soat</span>
+            </div>
+            <a href="courses.html" class="btn btn-primary btn-sm" data-i18n="courses.start">Boshlash</a>
+          </div>
+        </div>
+        <div class="card course-card">
+          <div class="course-image" style="background: linear-gradient(135deg, #1E3A5F, #8B5CF6);">
+            <span>🔗</span>
+            <span class="course-badge" data-i18n="courses.intermediate">O‘rta</span>
+          </div>
+          <div class="course-body">
+            <h3>Kimyoviy bog‘lanishlar</h3>
+            <p>Ion, kovalent, metall bog‘lanishlar va ularning xossalari.</p>
+            <div class="course-meta">
+              <span><i data-lucide="book-open" style="width:14px;height:14px"></i> 10 dars</span>
+              <span><i data-lucide="clock" style="width:14px;height:14px"></i> 5 soat</span>
+            </div>
+            <a href="courses.html" class="btn btn-primary btn-sm" data-i18n="courses.start">Boshlash</a>
+          </div>
+        </div>
+        <div class="card course-card">
+          <div class="course-image" style="background: linear-gradient(135deg, #8B5CF6, #22D3EE);">
+            <span>⚡</span>
+            <span class="course-badge" data-i18n="courses.advanced">Murakkab</span>
+          </div>
+          <div class="course-body">
+            <h3>Oksidlanish-qaytarilish</h3>
+            <p>Redoks reaksiyalar, elektron balansi va elektrod potensiallari.</p>
+            <div class="course-meta">
+              <span><i data-lucide="book-open" style="width:14px;height:14px"></i> 14 dars</span>
+              <span><i data-lucide="clock" style="width:14px;height:14px"></i> 8 soat</span>
+            </div>
+            <a href="courses.html" class="btn btn-primary btn-sm" data-i18n="courses.start">Boshlash</a>
+          </div>
+        </div>
+        <div class="card course-card">
+          <div class="course-image" style="background: linear-gradient(135deg, #065F46, #10B981);">
+            <span>🌿</span>
+            <span class="course-badge" data-i18n="courses.intermediate">O‘rta</span>
+          </div>
+          <div class="course-body">
+            <h3>Organik kimyo</h3>
+            <p>Uglevodorodlar, funksional guruhlar va organik reaksiyalar.</p>
+            <div class="course-meta">
+              <span><i data-lucide="book-open" style="width:14px;height:14px"></i> 18 dars</span>
+              <span><i data-lucide="clock" style="width:14px;height:14px"></i> 10 soat</span>
+            </div>
+            <a href="courses.html" class="btn btn-primary btn-sm" data-i18n="courses.start">Boshlash</a>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <a href="courses.html" class="btn btn-secondary" data-i18n="actions.viewAll">Barchasini ko‘rish</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Periodic Table Preview -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="sections.periodicPreview">Mendeleyev jadvali</h2>
+        <p data-i18n="periodic.subtitle">118 ta kimyoviy element</p>
+      </div>
+      <div class="periodic-preview" id="periodicPreview">
+        <!-- Will be filled by JS -->
+      </div>
+      <div class="text-center mt-4">
+        <a href="periodic-table.html" class="btn btn-primary" data-i18n="actions.viewAll">Barchasini ko‘rish</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" style="background: var(--secondary);">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="sections.faq">Ko‘p so‘raladigan savollar</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span data-i18n="faq.q1">Kimyo.uz bepulmi?</span>
+            <i data-lucide="chevron-down" style="width:20px;height:20px"></i>
+          </button>
+          <div class="faq-answer" data-i18n="faq.a1">Ha, asosiy kurslar va materiallar bepul. Premium kontentlar kelajakda qo‘shilishi mumkin.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span data-i18n="faq.q2">Qaysi tillarda ishlaydi?</span>
+            <i data-lucide="chevron-down" style="width:20px;height:20px"></i>
+          </button>
+          <div class="faq-answer" data-i18n="faq.a2">O‘zbek, rus va ingliz tillarida to‘liq ishlaydi.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span data-i18n="faq.q3">Virtual laboratoriya xavfsizmi?</span>
+            <i data-lucide="chevron-down" style="width:20px;height:20px"></i>
+          </button>
+          <div class="faq-answer" data-i18n="faq.a3">Ha, bu faqat simulyatsiya. Real xavfli tajribalarni uyda bajarmang.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span data-i18n="faq.q4">Progressim saqlanadimi?</span>
+            <i data-lucide="chevron-down" style="width:20px;height:20px"></i>
+          </button>
+          <div class="faq-answer" data-i18n="faq.a4">Ha, hisobingizga kirsangiz progress avtomatik saqlanadi.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container text-center">
+      <h2 class="mb-2">Kimyo o‘rganishni hoziroq boshlang!</h2>
+      <p class="text-muted mb-3">Minglab o‘quvchilar allaqachon kimyo.uz bilan o‘rganmoqda</p>
+      <a href="register.html" class="btn btn-primary btn-lg" data-i18n="nav.register">Ro‘yxatdan o‘tish</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">⚗</div>
+            <span>kimyo.uz</span>
+          </a>
+          <p data-i18n="footer.about">Kimyo.uz — zamonaviy kimyo ta'lim platformasi. Barcha yoshdagi o‘quvchilar uchun.</p>
+        </div>
+        <div>
+          <h4 data-i18n="footer.quickLinks">Tezkor havolalar</h4>
+          <ul>
+            <li><a href="courses.html" data-i18n="nav.courses">Kurslar</a></li>
+            <li><a href="periodic-table.html" data-i18n="nav.elements">Elementlar</a></li>
+            <li><a href="laboratory.html" data-i18n="nav.laboratory">Laboratoriya</a></li>
+            <li><a href="quiz.html" data-i18n="nav.quiz">Testlar</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer.resources">Resurslar</h4>
+          <ul>
+            <li><a href="calculator.html" data-i18n="nav.calculator">Kalkulyator</a></li>
+            <li><a href="dictionary.html" data-i18n="nav.dictionary">Lug‘at</a></li>
+            <li><a href="chemistry-3d.html" data-i18n="nav.chemistry3d">3D Kimyo</a></li>
+            <li><a href="ai-tutor.html" data-i18n="nav.aiTutor">AI Yordamchi</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer.legal">Huquqiy</h4>
+          <ul>
+            <li><a href="#" data-i18n="footer.privacy">Maxfiylik siyosati</a></li>
+            <li><a href="#" data-i18n="footer.terms">Foydalanish shartlari</a></li>
+            <li><a href="#" data-i18n="footer.contact">Aloqa</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 kimyo.uz — <span data-i18n="footer.rights">Barcha huquqlar himoyalangan.</span></span>
+        <span data-i18n="footer.madeWith">Sevgi bilan yaratilgan</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/translations.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const wasActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+        if (!wasActive) item.classList.add('active');
+      });
+    });
+
+    // Periodic table mini preview
+    const previewElements = [
+      {n:1,s:'H',c:'cat-nonmetal'},{n:2,s:'He',c:'cat-noble'},
+      {n:3,s:'Li',c:'cat-alkali'},{n:4,s:'Be',c:'cat-alkaline'},{n:5,s:'B',c:'cat-metalloid'},
+      {n:6,s:'C',c:'cat-nonmetal'},{n:7,s:'N',c:'cat-nonmetal'},{n:8,s:'O',c:'cat-nonmetal'},
+      {n:9,s:'F',c:'cat-halogen'},{n:10,s:'Ne',c:'cat-noble'},
+      {n:11,s:'Na',c:'cat-alkali'},{n:12,s:'Mg',c:'cat-alkaline'},
+      {n:13,s:'Al',c:'cat-post-transition'},{n:14,s:'Si',c:'cat-metalloid'},
+      {n:15,s:'P',c:'cat-nonmetal'},{n:16,s:'S',c:'cat-nonmetal'},
+      {n:17,s:'Cl',c:'cat-halogen'},{n:18,s:'Ar',c:'cat-noble'}
+    ];
+    
+    const preview = document.getElementById('periodicPreview');
+    if (preview) {
+      preview.innerHTML = previewElements.map(e => 
+        `<div class="pt-element ${e.c}" title="${e.s}">
+          <span class="num">${e.n}</span>
+          <span class="sym">${e.s}</span>
+        </div>`
+      ).join('');
+    }
+  </script>
+</body>
+</html>
